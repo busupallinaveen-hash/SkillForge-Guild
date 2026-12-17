@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bandwidth_Range_Rule</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Allocation_Percentage__c)),
+    OR(
+        Allocation_Percentage__c &lt; 0.10,
+        Allocation_Percentage__c &gt; 1
+    )
+)</errorConditionFormula>
+    <errorMessage>Allocation percentage must be between 10% and 100%.</errorMessage>
+</ValidationRule>

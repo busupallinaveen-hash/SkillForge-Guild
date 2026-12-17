@@ -1,0 +1,132 @@
+<template>
+    <lightning-card title="Allocation Tracking & Approval" icon-name="standard:approval">
+
+        <div class="main-container">
+
+            <div class="header-section">
+                <div>
+                    <h2>Staffing Approval Center</h2>
+                    <p>Review and manage consultant allocation requests.</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <span>Total Requests</span>
+                    <strong>{totalCount}</strong>
+                </div>
+
+                <div class="summary-card proposed">
+                    <span>Proposed</span>
+                    <strong>{proposedCount}</strong>
+                </div>
+
+                <div class="summary-card approved">
+                    <span>Approved</span>
+                    <strong>{approvedCount}</strong>
+                </div>
+
+                <div class="summary-card rejected">
+                    <span>Rejected</span>
+                    <strong>{rejectedCount}</strong>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <lightning-combobox label="Filter by Status" value={selectedStatus} options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading allocation requests">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasAllocations}>
+                <div class="request-list">
+
+                    <template for:each={filteredAllocations} for:item="item">
+
+                        <div class="request-card" key={item.Id}>
+
+                            <div class="request-header">
+                                <div>
+                                    <h3>{item.Name}</h3>
+                                    <p>{item.consultantName}</p>
+                                </div>
+
+                                <span class={item.statusClass}>
+                                    {item.Assignment_Status__c}
+                                </span>
+                            </div>
+
+                            <div class="details-grid">
+
+                                <div>
+                                    <span>Project / Role</span>
+                                    <strong>{item.roleTitle}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Allocation</span>
+                                    <strong>{item.Allocation_Percentage__c}%</strong>
+                                </div>
+
+                                <div>
+                                    <span>Start Date</span>
+                                    <strong>{item.Start_Date__c}</strong>
+                                </div>
+
+                                <div>
+                                    <span>End Date</span>
+                                    <strong>{item.End_Date__c}</strong>
+                                </div>
+
+                                <div>
+                                    <span>Billable Rate</span>
+                                    <strong>{item.Billable_Rate__c}</strong>
+                                </div>
+
+                            </div>
+
+                            <template if:true={item.isProposed}>
+                                <div class="action-section">
+
+                                    <lightning-button label="Reject" variant="destructive" data-id={item.Id}
+                                        data-status="Rejected" onclick={handleDecision} disabled={isSubmitting}>
+                                    </lightning-button>
+
+                                    <lightning-button label="Approve" variant="brand" data-id={item.Id}
+                                        data-status="Approved" onclick={handleDecision} disabled={isSubmitting}>
+                                    </lightning-button>
+
+                                </div>
+                            </template>
+
+                        </div>
+
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={hasAllocations}>
+                <template if:false={isLoading}>
+                    <div class="empty-state">
+                        No allocation requests found.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

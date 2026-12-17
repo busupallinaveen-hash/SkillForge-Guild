@@ -1,0 +1,114 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+    <types>
+        <members>AllocationApprovalController</members>
+        <members>AllocationApprovalControllerTest</members>
+        <members>AllocationManagementController</members>
+        <members>AllocationManagementControllerTest</members>
+        <members>BandwidthManagementController</members>
+        <members>BandwidthManagementControllerTest</members>
+        <members>ClientProjectPortfolioController</members>
+        <members>ClientProjectPortfolioControllerTest</members>
+        <members>Consultant360Controller</members>
+        <members>Consultant360ControllerTest</members>
+        <members>GmailFlowNotificationAction</members>
+        <members>GmailNotificationTest</members>
+        <members>NotificationCenterController</members>
+        <members>NotificationCenterControllerTest</members>
+        <members>RMGCommandCenterController</members>
+        <members>RMGCommandCenterControllerTest</members>
+        <members>SkillGapAnalysisController</members>
+        <members>SkillGapAnalysisControllerTest</members>
+        <members>SmartTalentMatchingController</members>
+        <members>SmartTalentMatchingControllerTest</members>
+        <members>StrategicAnalyticsController</members>
+        <members>StrategicAnalyticsControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+
+    <types>
+        <members>allocationApproval</members>
+        <members>allocationManagement</members>
+        <members>bandwidthManagement</members>
+        <members>clientProjectPortfolio</members>
+        <members>consultant360View</members>
+        <members>notificationCenter</members>
+        <members>rmgCommandCenter</members>
+        <members>skillGapAnalysis</members>
+        <members>smartTalentMatching</members>
+        <members>strategicAnalyticsController</members>
+        <name>LightningComponentBundle</name>
+    </types>
+
+    <types>
+        <members>Consultant_Bandwidth_Status_Automation</members>
+        <members>Automatic_Consultant_Roll_Off_Update</members>
+        <members>Skill_Expiry_Notification</members>
+        <members>Automatic_Open_Seats_Management</members>
+        <members>Assignment_Approval_Notification</members>
+        <members>Assignment_Rejection_Notification</members>
+        <members>Consultant_Roll_Off_Reminder</members>
+        <members>Skill_Gap_Notification</members>
+        <members>Requisition_Closure_Automation</members>
+        <members>Allocation_Overbooking_Prevention</members>
+        <name>Flow</name>
+    </types>
+
+    <types>
+        <members>Allocation_Assignment__c</members>
+        <members>Client_Engagement__c</members>
+        <members>Consultant_Profile__c</members>
+        <members>Notification_Log__c</members>
+        <members>Role_Requisition__c</members>
+        <members>Skill_Badge__c</members>
+        <name>CustomObject</name>
+    </types>
+
+    <types>
+        <members>Allocation_Assignment__c</members>
+        <members>Bandwidth_Management</members>
+        <members>Client_Engagement__c</members>
+        <members>Consultant_Profile__c</members>
+        <members>Notification_Log__c</members>
+        <members>Role_Requisition__c</members>
+        <members>Skill_Badge__c</members>
+        <members>Skillforge_Home</members>
+        <name>CustomTab</name>
+    </types>
+
+    <types>
+        <members>Experience_Profile_Manager</members>
+        <members>Google_Gmail_API_Access</members>
+        <members>Manage_Positions</members>
+        <members>PSG_Delivery_Manager</members>
+        <members>PSG_RMG_Admin</members>
+        <name>PermissionSet</name>
+    </types>
+
+    <types>
+        <members>SkillForge_Guild</members>
+        <name>CustomApplication</name>
+    </types>
+
+    <types>
+        <members>Bandwidth_Management</members>
+        <members>Consultant_Profile_Record_Page</members>
+        <members>SkillForge_Guild_UtilityBar</members>
+        <members>Skillforge_Home</members>
+        <name>FlexiPage</name>
+    </types>
+
+    <types>
+        <members>Allocation_Assignment__c-Allocation Assignment Layout</members>
+        <members>Client_Engagement__c-Client Engagement Layout</members>
+        <members>Consultant_Profile__c-Consultant Profile Layout</members>
+        <members>Notification_Log__c-Notification Log Layout</members>
+        <members>Role_Requisition__c-Role Requisition Layout</members>
+        <members>Skill_Badge__c-Skill Badge Layout</members>
+        <name>Layout</name>
+    </types>
+
+    <version>68.0</version>
+</Package>

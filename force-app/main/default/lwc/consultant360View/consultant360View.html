@@ -1,0 +1,229 @@
+<template>
+    <div class="page-container">
+
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner alternative-text="Loading consultant profile" size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={hasError}>
+            <div class="error-box">
+                {errorMessage}
+            </div>
+        </template>
+
+        <template if:true={consultant}>
+
+            <!-- PROFILE HEADER -->
+            <section class="profile-header">
+
+                <div class="profile-identity">
+                    <div class="avatar">
+                        {initials}
+                    </div>
+
+                    <div class="identity-details">
+                        <p class="eyebrow">CONSULTANT PROFILE</p>
+                        <h1>{consultant.consultantName}</h1>
+                        <p>{consultant.designation}</p>
+                        <p class="employee-id">
+                            Employee ID: {consultant.employeeId}
+                        </p>
+                        <p class="email-text">{consultant.email}</p>
+                    </div>
+                </div>
+
+                <div class="profile-status">
+                    <span class={statusClass}>
+                        {consultant.benchStatus}
+                    </span>
+
+                    <lightning-button label="Open Full Record" icon-name="utility:open" variant="brand-outline"
+                        onclick={openFullRecord}>
+                    </lightning-button>
+                </div>
+
+            </section>
+
+            <!-- ALLOCATION OVERVIEW -->
+            <section class="section">
+                <div class="section-title">
+                    <h2>Allocation Overview</h2>
+                    <p>Current workforce allocation and availability</p>
+                </div>
+
+                <div class="overview-grid">
+
+                    <article class="overview-card">
+                        <div class="overview-icon blue-icon">
+                            <lightning-icon icon-name="utility:chart" size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Current Bandwidth</p>
+                        <h2>{consultant.currentBandwidth}%</h2>
+                        <div class="progress-track">
+                            <div class="progress-fill bandwidth-fill" style={bandwidthStyle}>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon green-icon">
+                            <lightning-icon icon-name="utility:target" size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Utilization</p>
+                        <h2>{consultant.utilization}%</h2>
+                        <div class="progress-track">
+                            <div class="progress-fill utilization-fill" style={utilizationStyle}>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon purple-icon">
+                            <lightning-icon icon-name="utility:briefcase" size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Active Assignments</p>
+                        <h2>{consultant.activeAssignments}</h2>
+                        <span class="card-note">Approved or active assignments</span>
+                    </article>
+
+                    <article class="overview-card">
+                        <div class="overview-icon orange-icon">
+                            <lightning-icon icon-name="utility:skills" size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Verified Skills</p>
+                        <h2>{consultant.verifiedSkillCount}</h2>
+                        <span class="card-note">Verified skill badges</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SKILLS -->
+            <section class="section content-panel">
+                <div class="section-title section-title-row">
+                    <div>
+                        <h2>Verified Skills</h2>
+                        <p>Consultant skills and proficiency details</p>
+                    </div>
+                    <span class="count-badge">
+                        {skills.length} Skills
+                    </span>
+                </div>
+
+                <template if:true={hasSkills}>
+                    <div class="skills-grid">
+                        <template for:each={skills} for:item="skill">
+                            <article class="skill-card" key={skill.recordId}>
+                                <div class="skill-heading">
+                                    <h3>{skill.skillName}</h3>
+                                    <span class={skill.verificationClass}>
+                                        {skill.verificationLabel}
+                                    </span>
+                                </div>
+
+                                <p class="skill-proficiency">
+                                    Proficiency: <strong>{skill.proficiency}</strong>
+                                </p>
+
+                                <p class="skill-expiry">
+                                    Expiry Date: {skill.expiryDisplay}
+                                </p>
+                            </article>
+                        </template>
+                    </div>
+                </template>
+
+                <template if:false={hasSkills}>
+                    <div class="empty-state">
+                        No skill badges are available for this consultant.
+                    </div>
+                </template>
+            </section>
+
+            <!-- PROJECT ASSIGNMENTS -->
+            <section class="section content-panel">
+                <div class="section-title section-title-row">
+                    <div>
+                        <h2>Project Assignments</h2>
+                        <p>Project allocation and assignment history</p>
+                    </div>
+                    <span class="count-badge">
+                        {assignments.length} Assignments
+                    </span>
+                </div>
+
+                <template if:true={hasAssignments}>
+                    <div class="table-scroll">
+                        <table class="assignment-table">
+                            <thead>
+                                <tr>
+                                    <th>Assignment</th>
+                                    <th>Role</th>
+                                    <th>Project</th>
+                                    <th>Allocation</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <template for:each={assignments} for:item="item">
+                                    <tr key={item.recordId}>
+                                        <td>{item.assignmentName}</td>
+                                        <td>{item.roleTitle}</td>
+                                        <td>{item.projectName}</td>
+                                        <td>{item.allocationPercentage}%</td>
+                                        <td>{item.startDateDisplay}</td>
+                                        <td>{item.endDateDisplay}</td>
+                                        <td>
+                                            <span class={item.statusClass}>
+                                                {item.assignmentStatus}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template if:false={hasAssignments}>
+                    <div class="empty-state">
+                        No project assignments are available for this consultant.
+                    </div>
+                </template>
+            </section>
+
+            <!-- ROLL-OFF INFORMATION -->
+            <section class="section content-panel">
+                <div class="section-title">
+                    <h2>Roll-off Information</h2>
+                    <p>Consultant availability and upcoming roll-off details</p>
+                </div>
+
+                <div class="rolloff-card">
+                    <div>
+                        <p>Consultant Roll-off Date</p>
+                        <h3>{rollOffDisplay}</h3>
+                    </div>
+
+                    <div>
+                        <p>Current Bench Status</p>
+                        <span class={statusClass}>
+                            {consultant.benchStatus}
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+        </template>
+    </div>
+</template>

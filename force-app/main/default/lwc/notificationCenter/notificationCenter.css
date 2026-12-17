@@ -1,0 +1,113 @@
+.dashboard-container {
+    padding: 20px;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 15px;
+}
+
+.header-section h2,
+.form-section h2,
+.history-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #16325c;
+}
+
+.header-section p {
+    color: #706e6b;
+    margin-top: 5px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.kpi-card {
+    background: #f4f6f9;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #64748b;
+}
+
+.kpi-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+}
+
+.kpi-card h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #16325c;
+    margin-top: 10px;
+}
+
+.kpi-card.sent {
+    border-left-color: #2e844a;
+}
+
+.kpi-card.pending {
+    border-left-color: #e5a000;
+}
+
+.kpi-card.failed {
+    border-left-color: #ba0517;
+}
+
+.form-section,
+.history-section {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.form-section lightning-input,
+.form-section lightning-combobox,
+.form-section lightning-textarea {
+    display: block;
+    margin-top: 15px;
+}
+
+.action-section {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.history-section lightning-datatable {
+    margin-top: 15px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #706e6b;
+    padding: 20px;
+}
+
+@media (max-width: 768px) {
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .header-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

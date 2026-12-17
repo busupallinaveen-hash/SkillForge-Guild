@@ -1,0 +1,143 @@
+<template>
+    <lightning-card title="Strategic Analytics & Reporting" icon-name="standard:analytics">
+        <div class="dashboard-container">
+            <div class="header-section">
+                <div>
+                    <h2>Workforce Intelligence Dashboard</h2>
+                    <p>Monitor workforce utilization, allocations, projects and skills.</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading analytics">
+                </lightning-spinner>
+            </template>
+
+            <!-- Workforce KPIs -->
+            <h2 class="section-title">Workforce Overview</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span>Total Consultants</span>
+                    <h2>{analytics.totalConsultants}</h2>
+                </div>
+
+                <div class="kpi-card green">
+                    <span>Available</span>
+                    <h2>{analytics.availableConsultants}</h2>
+                </div>
+
+                <div class="kpi-card orange">
+                    <span>Partially Allocated</span>
+                    <h2>{analytics.partiallyAllocated}</h2>
+                </div>
+
+                <div class="kpi-card red">
+                    <span>Fully Allocated</span>
+                    <h2>{analytics.fullyAllocated}</h2>
+                </div>
+
+                <div class="kpi-card purple">
+                    <span>Notice Period</span>
+                    <h2>{analytics.noticePeriod}</h2>
+                </div>
+            </div>
+
+            <!-- Utilization -->
+            <h2 class="section-title">Utilization & Bench Cost</h2>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span>Average Utilization</span>
+                    <h2>{averageUtilizationDisplay}%</h2>
+                    <lightning-progress-bar value={analytics.averageUtilization}>
+                    </lightning-progress-bar>
+                </div>
+
+                <div class="metric-card">
+                    <span>Estimated Daily Bench Cost</span>
+                    <h2>{benchCostDisplay}</h2>
+                    <p>Based on available consultant bandwidth.</p>
+                </div>
+            </div>
+
+            <!-- Allocations -->
+            <h2 class="section-title">Allocation Analytics</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span>Total Assignments</span>
+                    <h2>{analytics.totalAssignments}</h2>
+                </div>
+
+                <div class="kpi-card orange">
+                    <span>Proposed</span>
+                    <h2>{analytics.proposedAssignments}</h2>
+                </div>
+
+                <div class="kpi-card green">
+                    <span>Approved</span>
+                    <h2>{analytics.approvedAssignments}</h2>
+                </div>
+
+                <div class="kpi-card blue">
+                    <span>Active</span>
+                    <h2>{analytics.activeAssignments}</h2>
+                </div>
+
+                <div class="kpi-card red">
+                    <span>Rejected</span>
+                    <h2>{analytics.rejectedAssignments}</h2>
+                </div>
+
+                <div class="kpi-card purple">
+                    <span>Rolled Off</span>
+                    <h2>{analytics.rolledOffAssignments}</h2>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <h2 class="section-title">Project Portfolio</h2>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span>Total Projects</span>
+                    <h2>{analytics.totalProjects}</h2>
+                </div>
+
+                <div class="metric-card">
+                    <span>Active Projects</span>
+                    <h2>{analytics.activeProjects}</h2>
+                </div>
+
+                <div class="metric-card">
+                    <span>Total Project Budget</span>
+                    <h2>{projectBudgetDisplay}</h2>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <h2 class="section-title">Skills & Certifications</h2>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span>Total Skill Badges</span>
+                    <h2>{analytics.totalSkillBadges}</h2>
+                </div>
+
+                <div class="kpi-card green">
+                    <span>Verified Skills</span>
+                    <h2>{analytics.verifiedSkills}</h2>
+                </div>
+
+                <div class="kpi-card red">
+                    <span>Expired Certifications</span>
+                    <h2>{analytics.expiredCertifications}</h2>
+                </div>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

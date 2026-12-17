@@ -1,0 +1,112 @@
+<template>
+    <lightning-card title="Allocation Management" icon-name="standard:work_order">
+
+        <div class="main-container">
+
+            <div class="page-header">
+                <div>
+                    <h2>Project Allocation</h2>
+                    <p>Assign consultants to open project requirements.</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading allocation data">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <div class="form-card">
+
+                <h3>Create Allocation Request</h3>
+
+                <lightning-combobox name="consultant" label="Select Consultant" placeholder="Choose a consultant"
+                    options={consultantOptions} value={consultantId} onchange={handleConsultantChange} required>
+                </lightning-combobox>
+
+                <template if:true={selectedConsultant}>
+                    <div class="info-panel">
+                        <p><strong>Consultant:</strong>
+                            {selectedConsultant.Name}</p>
+                        <p><strong>Designation:</strong>
+                            {selectedConsultant.Designation__c}</p>
+                        <p><strong>Stored Bandwidth:</strong>
+                            {selectedConsultant.Current_Bandwidth_Pct__c}%</p>
+                    </div>
+                </template>
+
+                <lightning-combobox name="requisition" label="Select Open Requisition"
+                    placeholder="Choose a requisition" options={requisitionOptions} value={requisitionId}
+                    onchange={handleRequisitionChange} required>
+                </lightning-combobox>
+
+                <template if:true={selectedRequisition}>
+                    <div class="info-panel">
+                        <p><strong>Role:</strong>
+                            {selectedRequisition.Role_Title__c}</p>
+                        <p><strong>Primary Skill:</strong>
+                            {selectedRequisition.Primary_Skill__c}</p>
+                        <p><strong>Required Allocation:</strong>
+                            {selectedRequisition.Required_Allocation__c}%</p>
+                        <p><strong>Open Seats:</strong>
+                            {selectedRequisition.Open_Seats__c}</p>
+                    </div>
+                </template>
+
+                <div class="form-grid">
+
+                    <lightning-input type="number" label="Allocation Percentage" value={allocationPercentage} min="1"
+                        max="100" step="0.01" onchange={handlePercentageChange} required>
+                    </lightning-input>
+
+                    <lightning-input type="number" label="Billable Rate" value={billableRate} min="0" step="0.01"
+                        onchange={handleRateChange}>
+                    </lightning-input>
+
+                    <lightning-input type="date" label="Start Date" value={startDate} onchange={handleStartDateChange}
+                        required>
+                    </lightning-input>
+
+                    <lightning-input type="date" label="End Date" value={endDate} onchange={handleEndDateChange}
+                        required>
+                    </lightning-input>
+
+                </div>
+
+                <div class="status-panel">
+                    <span>Initial Assignment Status</span>
+                    <strong>Proposed</strong>
+                </div>
+
+                <div class="action-buttons">
+
+                    <lightning-button label="Reset" onclick={handleReset}>
+                    </lightning-button>
+
+                    <lightning-button variant="brand" label="Submit Allocation Request" icon-name="utility:check"
+                        onclick={handleSubmit} disabled={isSubmitting}>
+                    </lightning-button>
+
+                </div>
+
+            </div>
+
+            <template if:true={hasConsultants}>
+                <div class="summary-card">
+                    <h3>Available Consultants</h3>
+                    <p>Total Consultants: {consultantCount}</p>
+                    <p>Open Requisitions: {requisitionCount}</p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

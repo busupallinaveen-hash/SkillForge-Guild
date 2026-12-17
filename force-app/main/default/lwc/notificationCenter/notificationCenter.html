@@ -1,0 +1,82 @@
+<template>
+    <lightning-card title="Notification & Automation Center" icon-name="standard:email">
+        <div class="dashboard-container">
+            <div class="header-section">
+                <div>
+                    <h2>Notification Management</h2>
+                    <p>Send notifications and monitor delivery history.</p>
+                </div>
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span>Total Notifications</span>
+                    <h2>{totalNotifications}</h2>
+                </div>
+
+                <div class="kpi-card sent">
+                    <span>Sent</span>
+                    <h2>{sentCount}</h2>
+                </div>
+
+                <div class="kpi-card pending">
+                    <span>Pending</span>
+                    <h2>{pendingCount}</h2>
+                </div>
+
+                <div class="kpi-card failed">
+                    <span>Failed</span>
+                    <h2>{failedCount}</h2>
+                </div>
+            </div>
+
+            <!-- Send Notification -->
+            <div class="form-section">
+                <h2>Send New Notification</h2>
+
+                <lightning-input type="email" label="Recipient Email" value={recipientEmail}
+                    onchange={handleEmailChange} required>
+                </lightning-input>
+
+                <lightning-combobox label="Notification Type" value={notificationType} options={notificationOptions}
+                    onchange={handleTypeChange} placeholder="Select notification type" required>
+                </lightning-combobox>
+
+                <lightning-textarea label="Notification Message" value={message} onchange={handleMessageChange}
+                    required>
+                </lightning-textarea>
+
+                <lightning-input label="Related Record ID (Optional)" value={relatedRecordId}
+                    onchange={handleRecordIdChange}>
+                </lightning-input>
+
+                <div class="action-section">
+                    <lightning-button label="Clear" onclick={handleClear}>
+                    </lightning-button>
+
+                    <lightning-button label="Send Notification" variant="brand" icon-name="utility:send"
+                        onclick={handleSend} disabled={isSending}>
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- Notification History -->
+            <div class="history-section">
+                <h2>Notification History</h2>
+
+                <lightning-datatable key-field="Id" data={notifications} columns={columns} hide-checkbox-column>
+                </lightning-datatable>
+
+                <template if:true={showEmpty}>
+                    <p class="empty-message">
+                        No notification records found.
+                    </p>
+                </template>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,112 @@
+<template>
+    <lightning-card title="Smart Talent Matching" icon-name="standard:people">
+        <div class="dashboard-container">
+
+            <div class="header-section">
+                <div>
+                    <h2>Talent Recommendations</h2>
+                    <p>AI-assisted consultant matching for open roles</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading recommendations">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <template if:true={hasRequisitions}>
+                <template for:each={requisitions} for:item="req">
+
+                    <div class="requisition-card" key={req.requisitionId}>
+
+                        <div class="requisition-header">
+                            <div>
+                                <h3>{req.roleTitle}</h3>
+                                <p>{req.requisitionName}</p>
+                            </div>
+
+                            <span class="priority-badge">
+                                {req.priority}
+                            </span>
+                        </div>
+
+                        <div class="requirement-details">
+                            <span>
+                                Primary: {req.primarySkill}
+                            </span>
+                            <span>
+                                Secondary: {req.secondarySkill}
+                            </span>
+                            <span>
+                                Required: {req.requiredAllocation}%
+                            </span>
+                            <span>
+                                Open Seats: {req.openSeats}
+                            </span>
+                        </div>
+
+                        <h4>Recommended Consultants</h4>
+
+                        <template if:true={req.hasCandidates}>
+                            <div class="candidate-table">
+
+                                <div class="table-header">
+                                    <span>Consultant</span>
+                                    <span>Designation</span>
+                                    <span>Bandwidth</span>
+                                    <span>Matched Skills</span>
+                                    <span>Match Score</span>
+                                </div>
+
+                                <template for:each={req.candidates} for:item="candidate">
+
+                                    <div class="candidate-row" key={candidate.consultantId}>
+
+                                        <span>{candidate.consultantName}</span>
+                                        <span>{candidate.designation}</span>
+                                        <span>
+                                            {candidate.availableBandwidth}%
+                                        </span>
+                                        <span>{candidate.matchedSkills}</span>
+
+                                        <span class="score">
+                                            {candidate.matchScore}%
+                                        </span>
+
+                                    </div>
+
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:false={req.hasCandidates}>
+                            <p class="empty-message">
+                                No eligible consultants found for this role.
+                            </p>
+                        </template>
+
+                    </div>
+
+                </template>
+            </template>
+
+            <template if:false={hasRequisitions}>
+                <template if:false={isLoading}>
+                    <div class="empty-state">
+                        No open requisitions available for matching.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

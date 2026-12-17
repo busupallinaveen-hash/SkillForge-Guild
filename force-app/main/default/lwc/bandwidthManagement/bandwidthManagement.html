@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title="Automated Bandwidth Management" icon-name="standard:team_member">
+        <div class="dashboard-container">
+            <div class="header-section">
+                <div>
+                    <h2>Consultant Availability</h2>
+                    <p>Monitor allocation and remaining bandwidth.</p>
+                </div>
+
+                <lightning-button label="Refresh Bandwidth" icon-name="utility:refresh" variant="brand"
+                    onclick={handleRefresh} disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading">
+                </lightning-spinner>
+            </template>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <span>Total Consultants</span>
+                    <h2>{totalConsultants}</h2>
+                </div>
+
+                <div class="kpi-card available">
+                    <span>Available</span>
+                    <h2>{availableCount}</h2>
+                </div>
+
+                <div class="kpi-card partial">
+                    <span>Partially Allocated</span>
+                    <h2>{partialCount}</h2>
+                </div>
+
+                <div class="kpi-card allocated">
+                    <span>Fully Allocated</span>
+                    <h2>{allocatedCount}</h2>
+                </div>
+
+                <div class="kpi-card notice">
+                    <span>Notice Period</span>
+                    <h2>{noticeCount}</h2>
+                </div>
+
+            </div>
+
+            <div class="table-section">
+                <h2>Consultant Bandwidth Directory</h2>
+
+                <lightning-datatable key-field="consultantId" data={consultants} columns={columns} hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

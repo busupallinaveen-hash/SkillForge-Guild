@@ -1,0 +1,120 @@
+<template>
+    <lightning-card title="Client & Project Portfolio" icon-name="standard:work_order">
+        <div class="dashboard-container">
+            <div class="header-section">
+                <div>
+                    <h2>Project Portfolio</h2>
+                    <p>Monitor client engagements, budgets and project timelines.</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading projects">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-message">{errorMessage}</div>
+            </template>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card">
+                    <span>Total Projects</span>
+                    <strong>{totalProjects}</strong>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Active Projects</span>
+                    <strong>{activeProjects}</strong>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Total Budget</span>
+                    <strong>{formattedBudget}</strong>
+                </div>
+
+                <div class="kpi-card">
+                    <span>Clients</span>
+                    <strong>{totalClients}</strong>
+                </div>
+
+            </div>
+
+            <div class="filter-section">
+
+                <lightning-input type="search" label="Search Projects" placeholder="Search project, code or client..."
+                    value={searchTerm} onchange={handleSearch}>
+                </lightning-input>
+
+                <lightning-combobox label="Project Status" value={selectedStatus} options={statusOptions}
+                    onchange={handleStatusChange}>
+                </lightning-combobox>
+
+            </div>
+
+            <div class="section-heading">
+                <h3>Client Engagement Directory</h3>
+                <span>{filteredProjects.length} Projects</span>
+            </div>
+
+            <template if:true={hasProjects}>
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Project Code</th>
+                                <th>Client</th>
+                                <th>Budget</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={filteredProjects} for:item="project">
+
+                                <tr key={project.Id}>
+                                    <td><strong>{project.Name}</strong></td>
+                                    <td>{project.Project_Code__c}</td>
+                                    <td>{project.clientName}</td>
+                                    <td>{project.formattedBudget}</td>
+                                    <td>{project.Start_Date__c}</td>
+                                    <td>{project.End_Date__c}</td>
+                                    <td>
+                                        <span class={project.statusClass}>
+                                            {project.Status__c}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <lightning-button label="View" variant="neutral" data-id={project.Id}
+                                            onclick={handleViewProject}>
+                                        </lightning-button>
+                                    </td>
+                                </tr>
+
+                            </template>
+                        </tbody>
+                    </table>
+
+                </div>
+            </template>
+
+            <template if:false={hasProjects}>
+                <template if:false={isLoading}>
+                    <div class="empty-state">
+                        No matching client engagements found.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

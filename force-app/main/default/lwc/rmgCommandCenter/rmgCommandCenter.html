@@ -1,0 +1,268 @@
+<template>
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <lightning-icon icon-name="utility:chart" size="large"></lightning-icon>
+                </div>
+                <span>SkillForge Guild</span>
+            </div>
+
+            <div class="page-heading">
+                <h1>RMG Command Center</h1>
+                <p>Resource Management Overview</p>
+            </div>
+
+            <div class="header-actions">
+                <lightning-button label="Refresh" icon-name="utility:refresh" variant="brand-outline"
+                    onclick={refreshDashboard} disabled={isLoading}>
+                </lightning-button>
+                <span>Live Salesforce Data</span>
+            </div>
+        </header>
+
+        <!-- LOADING -->
+        <template if:true={isLoading}>
+            <div class="loading-area">
+                <lightning-spinner alternative-text="Loading dashboard"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- ERROR -->
+        <template if:true={hasError}>
+            <div class="error-message">{errorMessage}</div>
+        </template>
+
+        <template if:true={metrics}>
+
+            <!-- KPI CARDS -->
+            <section class="kpi-grid">
+
+                <article class="kpi-card blue">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:groups" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Total Consultants</p>
+                        <h2>{metrics.totalConsultants}</h2>
+                        <span>Registered consultants</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card green">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:user" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Available</p>
+                        <h2>{metrics.availableConsultants}</h2>
+                        <span>Ready for allocation</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card orange">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:chart" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Partially Allocated</p>
+                        <h2>{metrics.partiallyAllocated}</h2>
+                        <span>Partially assigned resources</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card purple">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:success" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Fully Allocated</p>
+                        <h2>{metrics.fullyAllocated}</h2>
+                        <span>Fully assigned resources</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card blue">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:case" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Open Requisitions</p>
+                        <h2>{metrics.openRequisitions}</h2>
+                        <span>Requisitions with open seats</span>
+                    </div>
+                </article>
+
+                <article class="kpi-card teal">
+                    <div class="kpi-icon">
+                        <lightning-icon icon-name="utility:target" size="medium"></lightning-icon>
+                    </div>
+                    <div class="kpi-content">
+                        <p>Average Utilization</p>
+                        <h2>{formattedUtilization}%</h2>
+                        <span>Average consultant utilization</span>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ANALYTICS -->
+            <section class="analytics-grid">
+
+                <!-- ALLOCATION DONUT -->
+                <article class="panel allocation-panel">
+                    <h2>Consultant Allocation ({metrics.totalConsultants})</h2>
+
+                    <div class="donut-layout">
+                        <div class="donut-chart" style={donutStyle}>
+                            <div class="donut-center">
+                                <strong>{metrics.totalConsultants}</strong>
+                                <span>Consultants</span>
+                            </div>
+                        </div>
+
+                        <div class="legend">
+                            <template for:each={allocationLegend} for:item="item">
+                                <div class="legend-item" key={item.label}>
+                                    <span class="legend-color" style={item.colorStyle}>
+                                    </span>
+                                    <span>
+                                        {item.label} – {item.value}
+                                        ({item.percentage}%)
+                                    </span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CURRENT UTILIZATION -->
+                <article class="panel utilization-panel">
+                    <h2>Consultant Utilization</h2>
+                    <p class="panel-subtitle">
+                        Current utilization by consultant
+                    </p>
+
+                    <div class="utilization-list">
+                        <template for:each={utilizationBars} for:item="item">
+                            <div class="utilization-row" key={item.recordId}>
+                                <div class="utilization-label">
+                                    <span>{item.consultantName}</span>
+                                    <strong>{item.utilization}%</strong>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill" style={item.barStyle}>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </article>
+
+                <!-- REQUISITION PRIORITY -->
+                <article class="panel requisition-panel">
+                    <h2>Open Requisition Priority</h2>
+                    <p class="panel-subtitle">
+                        Open roles grouped by priority
+                    </p>
+
+                    <template for:each={priorityData} for:item="item">
+                        <div class="priority-row" key={item.label}>
+                            <span>{item.label}</span>
+                            <div class="priority-track">
+                                <div class="priority-fill" style={item.barStyle}>
+                                </div>
+                            </div>
+                            <strong>{item.value}</strong>
+                        </div>
+                    </template>
+                </article>
+
+            </section>
+
+        </template>
+
+        <!-- CONSULTANT DIRECTORY -->
+        <section class="directory-panel">
+
+            <div class="directory-heading">
+                <div class="directory-title">
+                    <div class="directory-icon">
+                        <lightning-icon icon-name="utility:groups" size="large"></lightning-icon>
+                    </div>
+                    <div>
+                        <h2>Consultant Directory</h2>
+                        <p>Search and manage consultant availability</p>
+                    </div>
+                </div>
+
+                <div class="directory-actions">
+                    <lightning-input type="search" variant="label-hidden"
+                        placeholder="Search by Name, Employee ID or Designation..." value={searchKey}
+                        onchange={handleSearch}>
+                    </lightning-input>
+
+                    <lightning-combobox variant="label-hidden" value={statusFilter} options={statusOptions}
+                        onchange={handleStatusFilter}>
+                    </lightning-combobox>
+
+                    <lightning-button label="View All" variant="brand" onclick={openAllConsultants}>
+                    </lightning-button>
+                </div>
+                <span class="record-count">
+                    {consultantCount} Consultants
+                </span>
+            </div>
+
+            <div class="table-scroll">
+                <table class="consultant-table">
+                    <thead>
+                        <tr>
+                            <th>Consultant Name</th>
+                            <th>Employee ID</th>
+                            <th>Designation</th>
+                            <th>Bench Status</th>
+                            <th>Current Bandwidth</th>
+                            <th>Utilization</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <template for:each={filteredConsultants} for:item="item">
+                            <tr key={item.recordId}>
+                                <td>
+                                    <strong>{item.consultantName}</strong>
+                                </td>
+                                <td>{item.employeeId}</td>
+                                <td>{item.designation}</td>
+                                <td>
+                                    <span class={item.statusClass}>
+                                        {item.benchStatus}
+                                    </span>
+                                </td>
+                                <td>{item.currentBandwidth}%</td>
+                                <td>{item.utilization}%</td>
+                                <td>
+                                    <lightning-button label="View" icon-name="utility:preview" data-id={item.recordId}
+                                        onclick={openConsultant} variant="brand-outline">
+                                    </lightning-button>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+
+                <template if:true={hasNoConsultants}>
+                    <div class="empty-state">
+                        No consultants found. Try another search or filter.
+                    </div>
+                </template>
+            </div>
+
+        </section>
+
+    </div>
+</template>

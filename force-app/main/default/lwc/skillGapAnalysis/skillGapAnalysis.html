@@ -1,0 +1,142 @@
+<template>
+    <lightning-card title="Skill Gap Analysis & Upskilling" icon-name="standard:skill_entity">
+        <div class="dashboard-container">
+            <div class="header-section">
+                <div>
+                    <h2>Workforce Skill Intelligence</h2>
+                    <p>Identify skill gaps and training opportunities across open roles.</p>
+                </div>
+
+                <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleRefresh}>
+                </lightning-button>
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading skill analysis">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <div class="kpi-grid">
+
+                <div class="kpi-card blue">
+                    <span>Consultants Analyzed</span>
+                    <strong>{consultantsAnalyzed}</strong>
+                </div>
+
+                <div class="kpi-card orange">
+                    <span>Skill Gaps Identified</span>
+                    <strong>{totalSkillGaps}</strong>
+                </div>
+
+                <div class="kpi-card green">
+                    <span>Verified Skills</span>
+                    <strong>{verifiedSkillCount}</strong>
+                </div>
+
+                <div class="kpi-card red">
+                    <span>Expired Certifications</span>
+                    <strong>{expiredCertificationCount}</strong>
+                </div>
+
+            </div>
+
+            <div class="filter-section">
+                <lightning-input type="search" label="Search Consultant or Role"
+                    placeholder="Search by consultant, employee ID or role..." value={searchTerm}
+                    onchange={handleSearch}>
+                </lightning-input>
+
+                <lightning-combobox label="Skill Gap Filter" value={gapFilter} options={gapOptions}
+                    onchange={handleGapFilter}>
+                </lightning-combobox>
+            </div>
+
+            <div class="section-heading">
+                <h3>Consultant Skill Gap Directory</h3>
+                <span>{filteredRows.length} Results</span>
+            </div>
+
+            <template if:true={hasRows}>
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Consultant</th>
+                                <th>Role</th>
+                                <th>Required Skills</th>
+                                <th>Verified Skills</th>
+                                <th>Missing Skills</th>
+                                <th>Bandwidth</th>
+                                <th>Certification Alerts</th>
+                                <th>Training Recommendation</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={filteredRows} for:item="row">
+
+                                <tr key={row.rowId}>
+                                    <td>
+                                        <strong>{row.consultantName}</strong>
+                                        <small>{row.employeeId}</small>
+                                        <small>{row.designation}</small>
+                                    </td>
+
+                                    <td>{row.roleTitle}</td>
+
+                                    <td>{row.requiredSkills}</td>
+
+                                    <td>
+                                        <span class="verified-text">
+                                            {row.verifiedSkills}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="missing-text">
+                                            {row.missingSkills}
+                                        </span>
+                                    </td>
+
+                                    <td>{row.bandwidth}%</td>
+
+                                    <td>
+                                        <span>
+                                            Expired: {row.expiredBadgeCount}
+                                        </span>
+                                        <br />
+                                        <span>
+                                            Unverified: {row.unverifiedBadgeCount}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {row.recommendedTraining}
+                                    </td>
+                                </tr>
+
+                            </template>
+                        </tbody>
+                    </table>
+
+                </div>
+            </template>
+
+            <template if:false={hasRows}>
+                <template if:false={isLoading}>
+                    <div class="empty-state">
+                        No matching skill analysis records found.
+                        Check that you have open requisitions with required skills.
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
